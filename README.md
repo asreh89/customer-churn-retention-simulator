@@ -49,6 +49,33 @@ service as promising predictors of customer churn.
 
 ![Correlation Heatmap](reports/figures/correlation_heatmap.png)
 
+## Data Preparation Pipeline
+
+The project includes an automated data preparation
+pipeline that performs:
+
+- Configuration loading using YAML.
+- Dataset schema validation.
+- Missing value treatment and data type conversion.
+- Feature and target separation.
+- Stratified training, validation, and test splitting.
+- Processed dataset generation.
+- Customer overlap and record count verification.
+
+### Run the Pipeline
+
+Run the following command from the project root:
+
+```bash
+python -m src.data_prep
+```
+
+The pipeline generates three processed datasets:
+
+- `train.csv`
+- `validation.csv`
+- `test.csv`
+
 ## Author
 
 Mohammed Asrih

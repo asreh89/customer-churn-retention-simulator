@@ -1,0 +1,23 @@
+# Customer Churn & Retention Simulator
+
+project:
+  name: customer-churn-retention-simulator
+  random_state: 42
+
+data:
+  raw_path: data/raw/telco_customer_churn.csv
+  processed_dir: data/processed
+  target_column: Churn
+  id_column: customerID
+
+split:
+  train_size: 0.60
+  validation_size: 0.20
+  test_size: 0.20
+
+model:
+  output_dir: models
+  threshold: 0.50
+
+reports:
+  figures_dir: reports/figures

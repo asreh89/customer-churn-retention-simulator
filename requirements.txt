@@ -1,0 +1,32 @@
+# Data manipulation
+numpy
+pandas
+
+# Data visualization
+matplotlib
+seaborn
+plotly
+
+# Machine learning
+scikit-learn
+xgboost
+lightgbm
+
+# Model explainability
+shap
+
+# Interactive dashboard
+streamlit
+
+# Jupyter notebooks
+jupyter
+ipykernel
+
+# Configuration and model storage
+pyyaml
+joblib
+python-dotenv
+
+# Testing and code quality
+pytest
+ruff

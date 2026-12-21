@@ -147,6 +147,110 @@ validation.
 GitHub Actions automatically validates Python syntax,
 installs dependencies, and executes the unit tests.
 
+## Installation and Reproducibility
+
+### Prerequisites
+
+- Python 3.13
+- Git
+- Internet connection for dependency and dataset downloads
+
+The following instructions are designed for Windows PowerShell.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/asreh89/customer-churn-retention-simulator.git
+cd customer-churn-retention-simulator
+```
+
+### 2. Create a Virtual Environment
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install Dependencies
+
+```powershell
+python -m pip install --upgrade pip
+python -m pip install -r requirements-lock.txt
+```
+
+### 4. Download the Dataset
+
+The project uses the IBM Telco Customer Churn sample dataset,
+containing 7,043 customer records and 21 original columns.
+
+Dataset source:
+[IBM Telco Customer Churn](https://github.com/IBM/telco-customer-churn-on-icp4d/blob/master/data/Telco-Customer-Churn.csv)
+
+Download the dataset using PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force -Path data/raw
+
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv" -OutFile "data/raw/telco_customer_churn.csv"
+```
+
+### 5. Prepare the Data
+
+```powershell
+python -m src.data_prep
+```
+
+This generates the stratified training, validation,
+and test datasets.
+
+### 6. Train the Machine Learning Models
+
+```powershell
+python -m src.train
+```
+
+The training pipeline generates trained model artifacts
+inside the models directory.
+
+### 7. Run Automated Tests
+
+```powershell
+python -m pytest -v
+```
+
+### 8. Launch the Streamlit Dashboard
+
+```powershell
+python -m streamlit run app.py
+```
+
+Open the application in your browser:
+
+http://localhost:8501
+
+Raw datasets and trained models are generated locally
+rather than committed to the GitHub repository.
+
+The dependency lock file was generated and tested on
+Windows with Python 3.13.
+
+## Project Architecture
+
+```mermaid
+flowchart TD
+    A[IBM Telco Customer Churn Dataset] --> B[Data Preparation]
+    B --> C[Feature Engineering]
+    C --> D[Machine Learning Training]
+    D --> E[Model Evaluation]
+    E --> F[Hyperparameter Optimization]
+    F --> G[Business Threshold Optimization]
+    G --> H[Final LightGBM Model]
+    H --> I[SHAP Explainability]
+    H --> J[Retention Simulation Engine]
+    I --> K[Streamlit Dashboard]
+    J --> K
+    L[Pytest and GitHub Actions] --> K
+```
 ## Author
 
 Mohammed Asrih

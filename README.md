@@ -238,18 +238,24 @@ Windows with Python 3.13.
 
 ```mermaid
 flowchart TD
-    A[IBM Telco Customer Churn Dataset] --> B[Data Preparation]
-    B --> C[Feature Engineering]
-    C --> D[Machine Learning Training]
-    D --> E[Model Evaluation]
-    E --> F[Hyperparameter Optimization]
-    F --> G[Business Threshold Optimization]
-    G --> H[Final LightGBM Model]
-    H --> I[SHAP Explainability]
-    H --> J[Retention Simulation Engine]
-    I --> K[Streamlit Dashboard]
+    A[IBM Telco Data] --> B[Data Cleaning]
+    B --> C[Feature Prep]
+    C --> D[Model Training]
+    D --> E[Evaluation]
+    E --> F[Model Tuning]
+    F --> G[Threshold Tuning]
+    G --> H[LightGBM]
+    H --> I[SHAP Analysis]
+    H --> J[Simulation]
+    I --> K[Streamlit App]
     J --> K
-    L[Pytest and GitHub Actions] --> K
+    L[Pytest and CI] -.-> K
+
+    style A fill:#475569,color:#fff
+    style H fill:#16a34a,color:#fff
+    style I fill:#2563eb,color:#fff
+    style J fill:#2563eb,color:#fff
+    style K fill:#0f766e,color:#fff
 ```
 ## Author
 

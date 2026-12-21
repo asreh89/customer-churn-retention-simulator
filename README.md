@@ -1,4 +1,9 @@
 # Customer Churn & Retention Simulator
+[![Python CI](https://github.com/asreh89/customer-churn-retention-simulator/actions/workflows/tests.yml/badge.svg)](https://github.com/asreh89/customer-churn-retention-simulator/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3.13-blue)
+![Machine Learning](https://img.shields.io/badge/Machine%20Learning-LightGBM-green)
+![Dashboard](https://img.shields.io/badge/Dashboard-Streamlit-red)
+![Explainable AI](https://img.shields.io/badge/Explainable%20AI-SHAP-orange)
 
 ## Project Overview
 
@@ -96,6 +101,51 @@ classification threshold of 0.50.
 
 Further hyperparameter and threshold optimization
 will be conducted before selecting the final model.
+
+## Final Model and Business Results
+
+**Selected Model:** LightGBM
+
+**Classification Threshold:** 0.37
+
+**Selection Criterion:** Maximum simulated net contribution
+on the validation dataset.
+
+### Held-Out Test Performance
+
+| Metric | Result |
+|---|---:|
+| Test Customers | 1,409 |
+| Accuracy | 77.00% |
+| Precision | 55.68% |
+| Recall | 65.51% |
+| F1 Score | 0.6020 |
+
+### Retention Campaign Simulation
+
+| Metric | Result |
+|---|---:|
+| Targeted Customers | 440 |
+| Expected Customers Retained | 61.25 |
+| Campaign Cost | $13,200 |
+| Expected Contribution Preserved | $24,500 |
+| Expected Net Contribution | $11,300 |
+| Simulated ROI | 85.61% |
+
+Financial results are simulated using an assumed campaign cost
+of $30 per targeted customer, a 25% retention success rate,
+and $400 in preserved contribution per retained customer.
+They do not represent actual realized financial returns.
+
+### Automated Testing
+
+The project includes nine unit tests covering feature
+engineering, categorical encoding, numerical scaling,
+campaign calculations, threshold boundaries, and input
+validation.
+
+GitHub Actions automatically validates Python syntax,
+installs dependencies, and executes the unit tests.
 
 ## Author
 

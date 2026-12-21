@@ -6,6 +6,7 @@ import numpy as np
 import plotly.express as px
 import shap
 
+from src.bootstrap import ensure_demo_assets
 from src.data_prep import load_config
 from src.features import load_processed_data
 from src.evaluate import load_model
@@ -47,7 +48,22 @@ def load_customer_data():
     )
 
     return X
+# ==========================================
+# Automatic deployment initialization
+# ==========================================
 
+@st.cache_resource
+def initialize_application():
+    """Prepare required application resources."""
+
+    ensure_demo_assets()
+
+    return True
+
+
+with st.spinner("Preparing application resources..."):
+
+    initialize_application()
 
 # Load project resources
 config = load_config()

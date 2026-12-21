@@ -1,0 +1,2 @@
+Model,Threshold,Test Customers,Accuracy,Precision,Recall,F1 Score,ROC-AUC,Average Precision,True Positives,False Positives,True Negatives,False Negatives,Targeted Customers,Expected Customers Retained,Campaign Cost,Contribution Preserved,Net Contribution,ROI (%)
+lightgbm,0.37,1409,0.7700496806245565,0.5568181818181818,0.6550802139037433,0.601965601965602,0.8335025446278643,0.6400901406528404,245,195,840,129,440,61.25,13200.0,24500.0,11300.0,85.60606060606061

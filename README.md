@@ -76,6 +76,27 @@ The pipeline generates three processed datasets:
 - `validation.csv`
 - `test.csv`
 
+## Initial Model Comparison
+
+Four classification algorithms were trained and
+evaluated using the validation dataset.
+
+| Model | Accuracy | Recall | F1-score | ROC-AUC |
+|---|---|---|---|---|
+| Logistic Regression | 0.8240 | 0.5936 | 0.6416 | 0.8600 |
+| Random Forest | 0.8062 | 0.4947 | 0.5754 | 0.8563 |
+| XGBoost | 0.8148 | 0.5294 | 0.6027 | 0.8571 |
+| LightGBM | 0.8105 | 0.5348 | 0.5997 | 0.8561 |
+
+![Model Comparison](reports/figures/model_comparison.png)
+
+Logistic Regression currently provides the strongest
+overall validation performance at the default
+classification threshold of 0.50.
+
+Further hyperparameter and threshold optimization
+will be conducted before selecting the final model.
+
 ## Author
 
 Mohammed Asrih

@@ -21,3 +21,13 @@ model:
 
 reports:
   figures_dir: reports/figures
+
+business:
+  campaign_cost: 30.0
+  retention_success_rate: 0.25
+  retained_customer_value: 400.0
+
+final_model:
+  name: lightgbm
+  threshold: 0.37
+  selection_metric: net_contribution

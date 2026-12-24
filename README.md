@@ -5,11 +5,72 @@
 ![Dashboard](https://img.shields.io/badge/Dashboard-Streamlit-red)
 ![Explainable AI](https://img.shields.io/badge/Explainable%20AI-SHAP-orange)
 
+
+## Live Application
+
+Explore the interactive Customer Churn & Retention Simulator:
+
+[Launch the Live Dashboard](https://asrih-churn-retention.streamlit.app)
+
+The application provides:
+
+- Interactive retention campaign simulation
+- Customer risk ranking and CSV exports
+- Individual customer churn predictions
+- What-if scenario analysis
+- SHAP-based model explainability
+- Machine learning performance comparisons
+
+Financial results are simulated estimates based on model
+predictions and campaign assumptions.
+
+
 ## Project Overview
 
 A machine learning project designed to predict customer
 churn and simulate customer retention strategies to
 support data-driven business decisions.
+
+
+## Dashboard Screenshots
+
+### Campaign Overview
+
+Interactive retention campaign simulator displaying customer risk,
+estimated campaign costs, expected customer retention, net
+contribution, and simulated ROI.
+
+![Campaign Overview](docs/screenshots/campaign_overview.png)
+
+### Customer Risk Ranking
+
+Rank customers by predicted churn probability, filter by risk
+level, and export targeted customers as CSV files.
+
+![Customer Risk Ranking](docs/screenshots/customer_ranking.png)
+
+### Individual Customer Prediction
+
+Perform what-if analysis by modifying customer contracts,
+payment methods, and monthly charges to compare predicted
+churn probabilities.
+
+![Customer Prediction](docs/screenshots/customer_prediction.png)
+
+### Explainable AI — SHAP Analysis
+
+Understand the customer-specific factors contributing to
+higher or lower predicted churn risk using SHAP values.
+
+![Explainable AI](docs/screenshots/explainable_ai.png)
+
+### Machine Learning Model Performance
+
+Compare classification models using accuracy, precision,
+recall, F1 score, ROC-AUC, and average precision.
+
+![Model Performance](docs/screenshots/model_performance.png)
+
 
 ## Objectives
 

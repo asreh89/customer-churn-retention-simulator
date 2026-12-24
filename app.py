@@ -27,14 +27,16 @@ st.set_page_config(
 
 @st.cache_resource
 def load_prediction_model():
-    """Load the selected machine learning model."""
-
     config = load_config()
-
     model_name = config["final_model"]["name"]
 
-    return load_model(model_name, config)
+    model = load_model(model_name, config)
 
+    # Limit LightGBM CPU usage for cloud deployment
+    if model_name == "lightgbm":
+        model.named_steps["classifier"].set_params(n_jobs=1)
+
+    return model
 
 @st.cache_data
 def load_customer_data():
@@ -150,8 +152,14 @@ st.sidebar.caption(
 # ==========================================
 # Customer churn prediction
 # ==========================================
+@st.cache_data(max_entries=4)
+def get_churn_probabilities(customer_data):
+    trained_model = load_prediction_model()
+    return trained_model.predict_proba(customer_data)[:, 1]
 
-probabilities = model.predict_proba(customers)[:, 1]
+
+probabilities = get_churn_probabilities(customers)
+
 
 
 # ==========================================
@@ -861,21 +869,24 @@ with tab_shap:
     else:
         customer_to_explain = modified_customer
 
-    preprocessor = model.named_steps["preprocessor"]
+    @st.cache_data(max_entries=128)
+    def get_customer_shap_values(customer):
+        fitted_model = load_prediction_model()
+        preprocessor = fitted_model.named_steps["preprocessor"]
 
-    transformed_customer = preprocessor.transform(
+        transformed_customer = preprocessor.transform(customer)
+
+        explainer = load_shap_explainer()
+        explanation = explainer(transformed_customer)
+
+        return (
+            explanation.values[0],
+            preprocessor.get_feature_names_out()
+        )
+
+    shap_values, feature_names = get_customer_shap_values(
         customer_to_explain
     )
-
-    explainer = load_shap_explainer()
-
-    shap_explanation = explainer(
-        transformed_customer
-    )
-
-    feature_names = preprocessor.get_feature_names_out()
-
-    shap_values = shap_explanation.values[0]
 
 
     # ==========================================

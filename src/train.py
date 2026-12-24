@@ -135,7 +135,7 @@ def train_lightgbm(X_train, y_train, config):
         subsample_freq=1,
         colsample_bytree=0.8,
         random_state=config["project"]["random_state"],
-        n_jobs=-1,
+        n_jobs=1,
         verbosity=-1
     )
 
